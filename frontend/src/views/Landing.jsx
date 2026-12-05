@@ -1,6 +1,23 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, Eye, Video, Mic, Smartphone, Monitor, ArrowRight, Award } from 'lucide-react';
+import {
+  Shield,
+  Eye,
+  Video,
+  Mic,
+  Smartphone,
+  Monitor,
+  ArrowRight,
+  Award,
+  Code2,
+  ScanFace,
+  Crosshair,
+  TriangleAlert,
+  LayoutDashboard,
+  Database,
+  ChartNoAxesCombined,
+  FlaskConical,
+} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Landing = () => {
@@ -120,6 +137,45 @@ const Landing = () => {
             ))}
           </div>
         </div>
+
+        {/* Implementation Roadmap */}
+        <section className="text-left w-full mb-12" aria-labelledby="roadmap-heading">
+          <div className="text-center mb-10">
+            <p className="text-xs text-sky-500 uppercase tracking-widest font-bold mb-2">Planned implementation milestones</p>
+            <h3 id="roadmap-heading" className="text-2xl md:text-3xl font-bold text-[var(--text-primary)]">8-Module Development Roadmap</h3>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { number: '01', title: 'Project analysis and code cleanup', desc: 'Understand current frontend and backend', icon: Code2 },
+              { number: '02', title: 'Advanced AI face monitoring', desc: 'Face presence, multiple faces and head pose', icon: ScanFace },
+              { number: '03', title: 'Eye tracking and object detection', desc: 'Gaze estimation and mobile phone detection', icon: Crosshair },
+              { number: '04', title: 'Smart violation management', desc: 'Event logs, evidence and severity levels', icon: TriangleAlert },
+              { number: '05', title: 'Real-time admin dashboard', desc: 'Live student monitoring and alerts', icon: LayoutDashboard },
+              { number: '06', title: 'Backend and database', desc: 'Authentication, APIs and MongoDB', icon: Database },
+              { number: '07', title: 'AI reports and analytics', desc: 'Exam summaries and PDF reports', icon: ChartNoAxesCombined },
+              { number: '08', title: 'Testing and deployment', desc: 'Security, performance and live hosting', icon: FlaskConical },
+            ].map((module) => (
+              <article
+                key={module.number}
+                className="min-h-52 p-5 rounded-2xl bg-[var(--bg-secondary)] border border-[var(--border-color)] hover:border-sky-500/50 transition-all flex flex-col"
+              >
+                <div className="flex items-start justify-between mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-color)] flex items-center justify-center text-sky-500">
+                    <module.icon className="w-5 h-5" />
+                  </div>
+                  <span className="text-sm font-bold text-[var(--text-muted)]">{module.number}</span>
+                </div>
+                <h4 className="text-sm font-bold text-[var(--text-primary)] leading-snug mb-2">{module.title}</h4>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)] mb-5">{module.desc}</p>
+                <div className="mt-auto flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                  <span className="text-[10px] uppercase tracking-wider font-bold text-[var(--text-muted)]">Planned</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
 
       {/* Global Footer */}

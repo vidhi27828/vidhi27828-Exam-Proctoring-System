@@ -28,6 +28,9 @@ const ExamResult = () => {
     warnings,
     completedAt,
     answer,
+    score,
+    percentage,
+    grade,
   } = state;
 
   return (
@@ -52,6 +55,14 @@ const ExamResult = () => {
           <div className="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] p-6">
             <p className="text-sm uppercase tracking-[0.2em] text-[var(--text-muted)]">Warnings</p>
             <p className="mt-3 text-2xl font-bold text-[var(--text-primary)]">{warnings}</p>
+          </div>
+          <div className="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] p-6">
+            <p className="text-sm uppercase tracking-[0.2em] text-[var(--text-muted)]">Score</p>
+            <p className="mt-3 text-2xl font-bold text-[var(--text-primary)]">{score ?? 0}</p>
+          </div>
+          <div className="rounded-3xl bg-[var(--bg-primary)] border border-[var(--border-color)] p-6">
+            <p className="text-sm uppercase tracking-[0.2em] text-[var(--text-muted)]">Percentage / Grade</p>
+            <p className="mt-3 text-2xl font-bold text-[var(--text-primary)]">{percentage ?? 0}% · {grade ?? 'Pending'}</p>
           </div>
         </div>
 

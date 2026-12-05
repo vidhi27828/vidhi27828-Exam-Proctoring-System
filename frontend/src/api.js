@@ -22,6 +22,11 @@ export const login = (payload) => request('/auth/login', {
   body: JSON.stringify(payload),
 });
 
+export const register = (payload) => request('/auth/register', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+
 export const fetchStudentStats = (username) => {
   const query = username ? `?username=${encodeURIComponent(username)}` : '';
   return request(`/stats/student${query}`);
@@ -40,3 +45,27 @@ export const submitExam = (payload) => request('/exams/submit', {
 export const fetchAdminStats = () => request('/stats/admin');
 export const fetchAdminSessions = () => request('/admin/sessions');
 export const fetchExams = () => request('/exams');
+export const fetchFacultyExams = (username) => request(`/faculty/exams?faculty_username=${encodeURIComponent(username)}`);
+export const createFacultyExam = (payload) => request('/faculty/exams', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+export const addFacultyQuestion = (payload) => request('/faculty/questions', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+export const assignExam = (payload) => request('/faculty/exams/assign', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+export const fetchStudentExams = (username) => request(`/student/exams?username=${encodeURIComponent(username)}`);
+
+export const recordViolation = (payload) => request('/violations', {
+  method: 'POST',
+  body: JSON.stringify(payload),
+});
+
+export const reviewViolation = (violationId, payload) => request(`/violations/${violationId}/review`, {
+  method: 'PATCH',
+  body: JSON.stringify(payload),
+});
